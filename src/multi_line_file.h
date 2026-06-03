@@ -4,10 +4,11 @@
 
 namespace til {
 
-struct MultiLineFile : Entry {
+class MultiLineFile final : public Entry {
 
     std::vector<std::string> lines;
 
+public:
     MultiLineFile(const std::string& name);
     ~MultiLineFile() override;
 

@@ -8,7 +8,7 @@
 namespace til {
 
 UnknownTypeFile::UnknownTypeFile(const std::string& name) : Entry(name) {}
-UnknownTypeFile ::~UnknownTypeFile () {}
+UnknownTypeFile ::~UnknownTypeFile() {}
 
 Entry* UnknownTypeFile::edit() {
 
@@ -24,7 +24,7 @@ Entry* UnknownTypeFile::edit() {
         if (text.empty()) {
             return this;
         } else {
-            return new SingleLineFile(entry_name, text);
+            return new SingleLineFile(getName(), text);
         }
     }
 
@@ -40,7 +40,7 @@ Entry* UnknownTypeFile::edit() {
             return this;
         }
 
-        MultiLineFile* newFile = new MultiLineFile(entry_name);
+        MultiLineFile* newFile = new MultiLineFile(getName());
         for (const auto& l : lines) {
             newFile->add_line(l);
         }

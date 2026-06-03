@@ -10,7 +10,7 @@ MultiLineFile::MultiLineFile(const std::string& name) : Entry(name) {
 }
 
 MultiLineFile::~MultiLineFile() {
-    std::cout << "File '" << entry_name << "' successfully deleted.\n";
+    std::cout << "File '" << getName() << "' successfully deleted.\n";
 }
 
 void MultiLineFile::display() const {

@@ -4,9 +4,10 @@
 
 namespace til {
 
-struct SingleLineFile : Entry {
+class SingleLineFile final : public Entry {
     std::string content;
 
+public:
     SingleLineFile(const std::string& name, const std::string& text);
     ~SingleLineFile() override;
 

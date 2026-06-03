@@ -9,7 +9,7 @@ Directory::Directory(const std::string& name) : Entry(name) {
 }
 
 Directory::~Directory() {
-    std::cout << "Delete directory '" << entry_name << "'.\n";
+    std::cout << "Delete directory '" << getName() << "'.\n";
     for (auto e : entries) {
         delete e;
     }
@@ -36,7 +36,7 @@ void Directory::restore() {
 }
 
 std::string Directory::displayName() const {
-    return entry_name + "/";
+    return getName() + "/";
 }
 
 std::vector<Entry*> Directory::list() {

@@ -5,16 +5,18 @@
 
 namespace til {
 
-struct Terminal {
+class Terminal final {
 
     Directory* root;
 
     std::vector<Directory*> path;
 
-    Terminal(Directory* root);
-
     Directory* cwd() const;
     std::string prompt() const;
+
+public:
+    Terminal(Directory* root);
+
     void run();
 };
 }  // namespace til

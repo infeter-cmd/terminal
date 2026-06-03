@@ -11,7 +11,7 @@ SingleLineFile::SingleLineFile(const std::string& name, const std::string& text)
 }
 
 SingleLineFile::~SingleLineFile() {
-    std::cout << "File '" << entry_name << "' successfully deleted.\n";
+    std::cout << "File '" << getName() << "' successfully deleted.\n";
 }
 
 void SingleLineFile::display() const {

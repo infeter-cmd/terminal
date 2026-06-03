@@ -4,9 +4,9 @@
 
 namespace til {
 
-struct UnknownTypeFile : Entry {
+struct UnknownTypeFile final : public Entry {
 
-   UnknownTypeFile(const std::string& name);
+    UnknownTypeFile(const std::string& name);
     ~UnknownTypeFile() override;
 
     Entry* edit() override;
