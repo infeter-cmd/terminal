@@ -1,0 +1,23 @@
+CFLAGS = -Wall -Wextra
+CC = gcc
+
+all : main.o directory.o singlelinefile.o multilinefile.o unknownfile.o terminal.o
+        $(CC) $(CFLAGS) $? -o $@
+
+main.o : Main.cpp
+        $(CC) $(CFLAGS) -c $? -o $@
+
+directory.o : directory.cpp
+        $(CC) $(CFLAGS) -c $? -o $@
+
+singlelinefile.o : single_line_file.cpp
+        $(CC) $(CFLAGS) -c $? -o $@
+
+multilinefile.o : multi_line_file.cpp
+        $(CC) $(CFLAGS) -c $? -o $@
+
+unknownfile.o : unknown_type_file.cpp
+        $(CC) $(CFLAGS) -c $? -o $@
+
+terminal.o : terminal.cpp
+        $(CC) $(CFLAGS) -c $? -o $@
