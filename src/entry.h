@@ -1,60 +1,34 @@
+// Entry.h
 #pragma once
 
-#include <vector>
 #include <string>
+#include <iostream>
 
-namespace til {
-
-class Directory;
+class Directory;  // forward declaration
 
 class Entry {
-    std::string entry_name;
+protected:
+    std::string name;
+    bool hidden;
+    Directory* parent;
 
 public:
-    Entry(const std::string& name) : entry_name(name) {}
-    virtual ~Entry() {}
+    Entry(const std::string& name);
+    virtual ~Entry();
 
-    bool is_hidden() const {
-        return (!entry_name.empty() && entry_name[0] == '.');
-    }
+    std::string getName() const;
+    void rename(const std::string& newName);  // используется для mv
+    bool isHidden() const;
+    void hide();
+    void restore();
+    Directory* getParent() const;
+    void setParent(Directory* p);
 
-    virtual void hide() {
-        if (!is_hidden()) {
-            entry_name = "." + entry_name;
-        }
-    }
-
-    virtual void restore() {
-        if (is_hidden()) {
-            entry_name = entry_name.substr(1);
-        }
-    }
-
-    std::string getName() const {
-        return entry_name;
-    }
-
-    virtual std::string displayName() const {
-        return entry_name;
-    }
-
-    virtual Directory* asDirectory() {
-        return (nullptr);
-    }
-
-    virtual void rename(const std::string n) {
-        entry_name = n;
-    }
-
-    virtual void display() const {}
-
-    virtual Entry* edit() {
-        return this;
-    }
-
-    virtual std::vector<Entry*> list() {
-        return {};
-    }
+    // Полиморфные методы
+    virtual bool isDirectory() const;
+    virtual Directory* asDirectory();
+    virtual void ls() const;  // вывод содержимого (для директории – дети, для файла – имя)
+    virtual void cat() const;                     // показать содержимое
+    virtual void edit();                          // редактировать
+    virtual void mv(const std::string& newName);  // переименовать
 };
-
-}  // namespace til

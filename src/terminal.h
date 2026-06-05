@@ -1,22 +1,26 @@
+// Terminal.h
 #pragma once
 
-#include "directory.h"
-#include "entry.h"
+#include "Directory.h"
+#include "SingleLineFile.h"
+#include "MultiLineFile.h"
+#include "PostponedFile.h"
+#include <vector>
+#include <string>
 
-namespace til {
-
-class Terminal final {
-
+class Terminal {
+private:
     Directory* root;
+    std::vector<Directory*> path;  // текущий путь, последний элемент — текущая директория
 
-    std::vector<Directory*> path;
-
-    Directory* cwd() const;
-    std::string prompt() const;
+    void showHelp() const;
+    void processCommand(const std::string& raw);
+    bool parseSingleArg(const std::vector<std::string>& args, std::string& out);
+    bool parseTwoArgs(const std::vector<std::string>& args, std::string& out1, std::string& out2);
 
 public:
-    Terminal(Directory* root);
+    Terminal();
+    ~Terminal();
 
     void run();
 };
-}  // namespace til

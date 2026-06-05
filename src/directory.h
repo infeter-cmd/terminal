@@ -1,26 +1,26 @@
+// Directory.h
 #pragma once
 
-#include "entry.h"
+#include "Entry.h"
+#include <vector>
 
-namespace til {
-
-class Directory final : public Entry {
-    std::vector<Entry*> entries;
+class Directory : public Entry {
+private:
+    std::vector<Entry*> children;
 
 public:
     Directory(const std::string& name);
-    ~Directory() override;
+    virtual ~Directory();
 
-    std::string displayName() const override;
-    std::vector<Entry*> list() override;
-    Directory* asDirectory() override;
-    Entry* find(const std::string& n) const;
+    // Переопределения
+    virtual bool isDirectory() const override;
+    virtual Directory* asDirectory() override;
+    virtual void ls() const override;
+    virtual void cat() const override;
+    virtual void edit() override;
 
-    void hide() override;
-    void restore() override;
     void addEntry(Entry* entry);
-    void replaceEntry(Entry* old, Entry* replacement);
-    bool hideEntry(const std::string& n);
-    bool restoreEntry(const std::string& n);
+    void removeEntry(Entry* entry);
+    Entry* findEntry(const std::string& name) const;  // поиск по имени (включая скрытые)
+    const std::vector<Entry*>& getChildren() const;
 };
-}  // namespace til

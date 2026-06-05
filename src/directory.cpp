@@ -1,105 +1,63 @@
-#include "directory.h"
-#include "entry.h"
+// Directory.cpp
+#include "Directory.h"
+#include <algorithm>
 #include <iostream>
 
-namespace til {
-
-Directory::Directory(const std::string& name) : Entry(name) {
-    std::cout << "Directory '" << name << "' successfully created.\n";
-}
+Directory::Directory(const std::string& name) : Entry(name) {}
 
 Directory::~Directory() {
-    std::cout << "Delete directory '" << getName() << "'.\n";
-    for (auto e : entries) {
-        delete e;
+    for (Entry* child : children) {
+        delete child;
     }
 }
 
-void Directory::hide() {
-
-    for (auto* child : entries) {
-        if (!child->is_hidden()) {
-            child->hide();
-        }
-    }
-    Entry::hide();
-}
-
-void Directory::restore() {
-    Entry::restore();
-
-    for (auto* child : entries) {
-        if (child->is_hidden()) {
-            child->restore();
-        }
-    }
-}
-
-std::string Directory::displayName() const {
-    return getName() + "/";
-}
-
-std::vector<Entry*> Directory::list() {
-    std::vector<Entry*> result;
-
-    for (auto* e : entries) {
-        if (!e->is_hidden()) {
-            result.push_back(e);
-        }
-    }
-    return result;
+bool Directory::isDirectory() const {
+    return true;
 }
 
 Directory* Directory::asDirectory() {
     return this;
 }
 
-void Directory::addEntry(Entry* entry) {
-    entries.push_back(entry);
-}
-
-void Directory::replaceEntry(Entry* old, Entry* replacement) {
-    for (size_t i = 0; i < entries.size(); ++i) {
-        if (entries[i] == old) {
-            entries[i] = replacement;
-            return;
+void Directory::ls() const {
+    for (const Entry* child : children) {
+        if (!child->isHidden()) {
+            child->ls();
         }
     }
 }
 
-//
-Entry* Directory::find(const std::string& n) const {
-    for (auto* e : entries) {
-        if (e->getName() == n) {
-            return e;
-        }
+void Directory::cat() const {
+    std::cout << "Error: cannot cat a directory" << std::endl;
+}
 
-        if (e->is_hidden() && e->getName().substr(1) == n) {
-            return e;
+void Directory::edit() {
+    std::cout << "Error: cannot edit a directory" << std::endl;
+}
+
+void Directory::addEntry(Entry* entry) {
+    if (entry) {
+        entry->setParent(this);
+        children.push_back(entry);
+    }
+}
+
+void Directory::removeEntry(Entry* entry) {
+    auto it = std::find(children.begin(), children.end(), entry);
+    if (it != children.end()) {
+        children.erase(it);
+    }
+}
+
+Entry* Directory::findEntry(const std::string& name) const {
+    for (Entry* child : children) {
+        if (child->getName() == name) {
+            return child;
         }
     }
     return nullptr;
 }
 
-bool Directory::hideEntry(const std::string& n) {
-    auto* entry = find(n);
-
-    if (!entry || entry->is_hidden()) {
-        return false;
-    }
-
-    entry->hide();
-    return true;
+const std::vector<Entry*>& Directory::getChildren() const {
+    return children;
 }
-
-bool Directory::restoreEntry(const std::string& n) {
-    auto* entry = find(n);
-
-    if (!entry || !entry->is_hidden()) {
-        return false;
-    }
-    entry->restore();
-    return true;
-}
-
-}  // namespace til
